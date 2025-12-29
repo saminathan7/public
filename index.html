@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RechargeNow</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="container">
+    <header>
+      <h1>RechargeNow</h1>
+      <p class="muted">Multi-step recharge flow with plan explorer (Node.js + MongoDB).</p>
+
+      <!-- Top level navigation -->
+      <nav class="top-nav">
+        <button id="nav-recharge" class="tab active">Recharge</button>
+        <button id="nav-explore" class="tab">Explore Plans</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- RECHARGE FLOW WRAPPER -->
+      <div id="recharge-flow">
+        <!-- Step indicators -->
+        <nav class="steps" aria-hidden="true">
+          <div class="step" data-step="1"><span>1</span><small>Mobile</small></div>
+          <div class="step" data-step="2"><span>2</span><small>Plans</small></div>
+          <div class="step" data-step="3"><span>3</span><small>Payment</small></div>
+          <div class="step" data-step="4"><span>4</span><small>Summary</small></div>
+        </nav>
+
+        <!-- Step 1: Mobile -->
+        <section id="step-1" class="page">
+          <h2>Enter mobile number</h2>
+          <p class="muted">Type the recipient mobile for this recharge (10 digits, India).</p>
+          <label class="field">
+            <input id="mobile" placeholder="e.g. 9876543210" inputmode="numeric" maxlength="10"/>
+          </label>
+          <div class="actions">
+            <button id="to-step-2" class="btn primary">Next — Choose plan</button>
+          </div>
+          <p id="error-step-1" class="error"></p>
+        </section>
+
+        <!-- Step 2: Operator & Plans -->
+        <section id="step-2" class="page hidden">
+          <h2>Pick operator & plan</h2>
+
+          <div class="row">
+            <label>Operator</label>
+            <select id="operator-select">
+              <option value="">All operators</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <label>Search plans</label>
+            <input id="plan-search" placeholder="filter by plan name or type" />
+          </div>
+
+          <div id="plans-list" class="plans-grid"></div>
+
+          <div class="actions">
+            <button id="back-to-1" class="btn">Back</button>
+            <button id="to-step-3" class="btn primary">Next — Payment</button>
+          </div>
+          <p id="error-step-2" class="error"></p>
+        </section>
+
+        <!-- Step 3: Payment -->
+        <section id="step-3" class="page hidden">
+          <h2>Payment Options</h2>
+          <div class="info-block">
+            <div><strong>Mobile:</strong> <span id="summary-mobile"></span></div>
+            <div><strong>Plan:</strong> <span id="summary-plan"></span></div>
+            <div><strong>Amount:</strong> ₹<span id="display-final">0.00</span></div>
+          </div>
+
+          <div class="row">
+            <label>Choose Payment Method</label>
+            <select id="payment-method">
+              <option value="">-- Select Method --</option>
+              <option value="upi">UPI</option>
+              <option value="card">Card</option>
+              <option value="wallet">Wallet</option>
+            </select>
+          </div>
+
+          <div id="payment-inputs" class="hidden"></div>
+
+          <div class="actions">
+            <button id="back-to-2" class="btn">Back</button>
+            <button id="to-step-4" class="btn primary">Pay Now</button>
+          </div>
+
+          <p id="error-step-3" class="error"></p>
+        </section>
+
+        <!-- Step 4: Summary -->
+        <section id="step-4" class="page hidden">
+          <h2>Summary</h2>
+          <div class="result-box">
+            <p><strong>Transaction ID:</strong> <span id="txn-id">-</span></p>
+            <p><strong>Mobile:</strong> <span id="res-mobile">-</span></p>
+            <p><strong>Operator / Plan:</strong> <span id="res-plan">-</span></p>
+            <p><strong>Paid:</strong> ₹<span id="res-final">0.00</span></p>
+            <p><strong>Promo:</strong> <span id="res-promo">—</span></p>
+            <p class="muted small">Simulated recharge with Node.js backend + MongoDB storage.</p>
+          </div>
+
+          <div class="actions">
+            <button id="back-to-3" class="btn">Back</button>
+            <button id="start-new" class="btn primary">Start new recharge</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- 🔍 NEW: EXPLORE PLANS PAGE -->
+      <section id="explore-page" class="page hidden">
+        <h2>Explore Recharge Plans</h2>
+        <p class="muted small">
+          Browse popular plans by operator (Jio, Airtel, Vi, BSNL) and type (Data, Unlimited, Topup, Long-term).
+        </p>
+
+        <div class="operator-tabs">
+          <button class="op-tab active" data-op="">All</button>
+          <button class="op-tab" data-op="Jio">Jio</button>
+          <button class="op-tab" data-op="Airtel">Airtel</button>
+          <button class="op-tab" data-op="Vodafone Idea">Vodafone Idea</button>
+          <button class="op-tab" data-op="BSNL">BSNL</button>
+        </div>
+
+        <div class="row">
+          <label>Search by keyword</label>
+          <input id="explore-search" placeholder="e.g. unlimited, data, topup, 84 days" />
+        </div>
+
+        <div id="explore-plans" class="plans-grid" style="margin-top:12px;"></div>
+      </section>
+    </main>
+
+    <footer class="muted small">
+      Demo project — Frontend (HTML, CSS, JS) + Backend (Node.js, Express) + Database (MongoDB).
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
